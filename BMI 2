@@ -1,0 +1,86 @@
+package projekat;
+
+
+import javax.swing.*;
+import java.awt.*;
+
+public class BMICalculator extends JFrame {
+
+    JTextField tezinaField, visinaField;
+    JLabel rezultatLabel;
+
+    public BMICalculator() {
+
+        setTitle("BMI Kalkulator");
+        setSize(350, 300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new GridLayout(5, 2, 10, 10));
+
+        JLabel tezinaLabel = new JLabel("Tezina (kg):");
+        tezinaField = new JTextField();
+
+        JLabel visinaLabel = new JLabel("Visina (cm):");
+        visinaField = new JTextField();
+
+        JButton izracunajButton = new JButton("Izracunaj BMI");
+
+        rezultatLabel = new JLabel("Rezultat: ");
+
+        add(tezinaLabel);
+        add(tezinaField);
+
+        add(visinaLabel);
+        add(visinaField);
+
+        add(izracunajButton);
+        add(new JLabel(""));
+
+        add(rezultatLabel);
+        
+        izracunajButton.addActionListener(e -> izracunajBMI());
+
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    public void izracunajBMI() {
+        try {
+            double tezina = Double.parseDouble(tezinaField.getText());
+            double visina = Double.parseDouble(visinaField.getText());
+
+            visina = visina / 100;
+
+            if (tezina <= 0 || visina <= 0) {
+                JOptionPane.showMessageDialog(this,
+                    "Unesite pozitivne vrednosti!");
+                return;
+            }
+
+            double bmi = tezina / (visina * visina);
+
+            String kategorija;
+
+            if (bmi < 18.5) {
+                kategorija = "Pothranjenost";
+            } else if (bmi < 25) {
+                kategorija = "Normalna tezina";
+            } else if (bmi < 30) {
+                kategorija = "Prekomerna tezina";
+            } else {
+                kategorija = "Gojaznost";
+            }
+
+            rezultatLabel.setText(
+                String.format("BMI: %.2f - %s", bmi, kategorija)
+            );
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                "Unesite ispravne brojeve!");
+        }
+    }
+
+    public static void main(String[] args) {
+        new BMICalculator();
+    }
+}
